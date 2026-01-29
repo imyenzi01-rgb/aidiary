@@ -90,3 +90,39 @@ easynext sentry
 # Google Adsense
 easynext adsense
 ```
+
+## 배포
+
+### Vercel 배포
+
+1. **환경 변수 설정**
+   - `.env.example`을 참고하여 필요한 환경 변수 준비
+   - Supabase URL, API Key
+   - OpenAI API Key
+
+2. **Vercel에 배포**
+   ```bash
+   # Vercel CLI 설치
+   npm i -g vercel
+
+   # 배포
+   vercel
+   ```
+
+자세한 배포 가이드는 [DEPLOYMENT.md](./DEPLOYMENT.md)를 참고하세요.
+
+## 프로젝트 구조
+
+이 프로젝트는 **Feature-Sliced Design (FSD)** 아키텍처를 사용합니다.
+
+```
+src/
+├── app/        # Next.js App Router + 글로벌 설정
+├── pages/      # 페이지 컴포넌트
+├── widgets/    # 독립적인 UI 블록
+├── features/   # 사용자 인터랙션 기능
+├── entities/   # 비즈니스 도메인 데이터
+└── shared/     # 공통 재사용 코드
+```
+
+자세한 내용은 [CLAUDE.md](./CLAUDE.md)를 참고하세요.

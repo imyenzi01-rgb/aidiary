@@ -15,7 +15,7 @@ export async function getMessagesBySession(
       .order('created_at', { ascending: true });
 
     if (error) throw error;
-    return data || [];
+    return (data || []) as ChatMessage[];
   } catch (error) {
     console.error('Error fetching messages:', error);
     throw new Error('메시지를 불러오는데 실패했어요');
@@ -36,7 +36,7 @@ export async function createMessage(
       .single();
 
     if (error) throw error;
-    return data;
+    return data as ChatMessage;
   } catch (error) {
     console.error('Error creating message:', error);
     throw new Error('메시지 저장에 실패했어요');
@@ -59,7 +59,7 @@ export async function getLatestMessages(
       .limit(limit);
 
     if (error) throw error;
-    return (data || []).reverse(); // Return in chronological order
+    return ((data || []) as ChatMessage[]).reverse(); // Return in chronological order
   } catch (error) {
     console.error('Error fetching latest messages:', error);
     throw new Error('최근 메시지를 불러오는데 실패했어요');

@@ -22,7 +22,7 @@ export async function createSession(
       .single();
 
     if (error) throw error;
-    return data;
+    return data as ChatSession;
   } catch (error) {
     console.error('Error creating session:', error);
     throw new Error('세션 생성에 실패했어요');
@@ -45,7 +45,7 @@ export async function updateSession(
       .single();
 
     if (error) throw error;
-    return data;
+    return data as ChatSession;
   } catch (error) {
     console.error('Error updating session:', error);
     throw new Error('세션 업데이트에 실패했어요');
@@ -70,7 +70,7 @@ export async function getSessionById(id: string): Promise<ChatSession | null> {
       throw error;
     }
 
-    return data;
+    return data as ChatSession;
   } catch (error) {
     console.error('Error fetching session:', error);
     throw new Error('세션을 불러오는데 실패했어요');
@@ -97,7 +97,7 @@ export async function getSessionByDate(
       throw error;
     }
 
-    return data;
+    return data as ChatSession;
   } catch (error) {
     console.error('Error fetching session by date:', error);
     return null;

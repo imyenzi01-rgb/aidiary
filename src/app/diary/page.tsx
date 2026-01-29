@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import { DiaryDetailPage } from '@/pages/diary-detail-page';
+import { DiaryDetailPage } from '@/views/diary-detail-page';
 
 export default function DiaryPage() {
   return (

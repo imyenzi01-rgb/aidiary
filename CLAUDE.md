@@ -55,7 +55,7 @@ Structure code by **user features** rather than technical categories (components
 ```
 src/
 ├── app/        # Entry points, global config, providers, routing (Next.js App Router)
-├── pages/      # Complete page units (composition layer with 1:1 URL path mapping)
+├── views/      # Complete page units (composition layer with 1:1 URL path mapping)
 ├── widgets/    # Independent and composable UI blocks (header, sidebar, dashboard)
 ├── features/   # User interaction features (create-diary, send-message, filter-list)
 ├── entities/   # Business domain data structures (diary, chat-session, user)
@@ -72,7 +72,7 @@ src/
 ```typescript
 // ✅ Allowed
 features/ → entities/ → shared/
-pages/ → widgets/ → features/
+views/ → widgets/ → features/
 widgets/ → features/ → entities/
 
 // ❌ Forbidden
@@ -111,7 +111,7 @@ export * from './ui';  // star export forbidden
 ### Integration with Next.js App Router
 
 - `src/app/` - Next.js routing + FSD app layer (providers, layouts, global config)
-- `src/pages/` - Page composition layer (page components used in app routes)
+- `src/views/` - Page composition layer (page components used in app routes)
 - `src/shared/ui/` - Shadcn UI components location
 - `src/shared/lib/` - Common utilities (utils.ts, cn helper, etc.)
 - `src/shared/api/` - Supabase client, API configuration
@@ -131,11 +131,11 @@ Example:
 export { CreateDiaryButton } from './ui/CreateDiaryButton';
 export { useCreateDiaryMutation } from './model/useCreateDiaryMutation';
 
-// src/pages/diary-page/index.ts
+// src/views/diary-page/index.ts
 export { DiaryPage } from './ui/DiaryPage';
 
 // Usage in app route
-import { DiaryPage } from '@/pages/diary-page';
+import { DiaryPage } from '@/views/diary-page';
 ```
 
 ### Benefits

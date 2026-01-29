@@ -14,7 +14,15 @@
       "Bash(taskkill:*)",
       "Bash(pkill:*)",
       "Bash(curl:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git remote add:*)",
+      "Bash(git push:*)",
+      "Bash(git mv:*)",
+      "Bash(move:*)",
+      "Bash(powershell:*)",
+      "Bash(npm run build:*)",
+      "Bash(npx supabase:*)"
     ]
   },
   "enableAllProjectMcpServers": true,
